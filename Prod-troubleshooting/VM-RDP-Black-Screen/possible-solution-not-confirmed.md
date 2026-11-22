@@ -1,5 +1,8 @@
 # SQCRMP3 – Technical Troubleshooting & Recovery Guide
-> Metric for 1 day granularity 1 min ==> restore vm ==> still can't rdp ==> vm => left side => run command me windows activate and rdp wala run kia
+> Metric for 1 day granularity 1 min ==> restore vm ==> still can't rdp ==> vm => left side => run command me windows activate and rdp wala run kia ...
+
+*Microsoft documents Windows Azure VM boot failures caused by corrupted system files, drivers and other OS-level problems. Restoring from a known-good backup is one recommended recovery option.*
+
 - The original SQCRMP3 VM experienced a Windows startup failure and entered System Recovery Options. Azure Monitor also indicated intermittent OS disk I/O contention and possible memory pressure. Recovery was achieved by provisioning a replacement VM from backup, performing RDP diagnostics, and attaching the original production NIC. The replacement VM restored service while preserving the existing network identity. The exact contribution of RDPDiagnostics and the initiating cause of the original Windows startup failure remain under investigation.
 
 Production service recovered Root cause not fully confirmed

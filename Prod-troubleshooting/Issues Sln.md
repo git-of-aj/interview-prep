@@ -25,6 +25,17 @@
 - then check network connectivity and related process of for that port [maybe got into zombie process]
 - check logs of affected service (like medical portal can't load expense, br dev tools show http 500, so go to logs of that page, which shows some DB error)
 
+### App Gateway Error
+![](images/error.png)
+- It means TLS mismatch
+- The Fix: upload both certs related to ssl:
+![](images/app-gw-cert-chain.png) 
+- Symptoms:
+![](images/health-probe.png)
+- iis settings 
+![](images/https-error-iis.png)
+![](images/earlier-from-app-srv.png)
+![](images/https-cert-chain.png)
 ## DevOps Swift Project - Which java is used?
 > version 21 specified in the pipleline is only for building the maven project. Not for the actual java version to be used in runtime
 ![alt text](images/packeto-jvm-vendor.png)  
