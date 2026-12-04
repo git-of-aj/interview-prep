@@ -1,0 +1,45 @@
+# Environment variables (root and any subfolder/depth)
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Keep safe template/example files if needed
+!.env.example
+!.env.sample
+!.env.template
+!**/.env.example
+!**/.env.template
+
+# Python virtual environments
+venv/
+.venv/
+env/
+.env/
+ENV/
+env.bak/
+venv.bak/
+**/venv/
+**/.venv/
+
+# Byte-compiled / build / cache artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# pip & setuptools artifacts
+pip-log.txt
+pip-delete-this-directory.txt
+.installed.cfg
+*.egg
+
+# uv cache & local state
+.uv/
+uv-cache/
