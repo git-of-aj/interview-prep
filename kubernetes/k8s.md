@@ -97,6 +97,54 @@ However, there are practical caveats:
 #### FOr Pods
 - Each pod in a cluster gets its own unique cluster-wide IP address.
 - Processes running in different containers in the same pod can communicate with each other over localhost
+
+```yml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: multi-container-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: multi-container-app
+  template:
+    metadata:
+      labels:
+        app: multi-container-app
+    spec:
+      containers:
+        # Container 1: Python Application
+        - name: python-app
+          image: python:3.12-slim
+          command: ["python", "-m", "http.server", "8000"]
+          ports:
+            - containerPort: 8000
+
+        # Container 2: Nginx Web Server
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+```
+
+## Real-world examples
+
+| Scenario | Container 1 | Container 2 | Why same Pod? |
+|---|---|---|---|
+| 1. Application Logging | Python API | Fluent Bit | Collects application logs and forwards them to a central logging system. |
+| 2. Reverse Proxy | Java Application | Nginx | Nginx receives requests and forwards them to the Java application. |
+| 3. Database Proxy | Python Application | Cloud SQL Auth Proxy | Provides secure connectivity to Google Cloud SQL. |
+| 4. Monitoring | Java Application | Prometheus JMX Exporter | Exposes application metrics for Prometheus monitoring. |
+| 5. Service Mesh | Microservice | Envoy Proxy | Handles service-to-service communication, security, and traffic management. |
+
+For example:
+
+✅ Python application + logging sidecar: Same Pod.
+❌ Python application + PostgreSQL database: Usually separate Pods.
+
+> Use the same Pod when containers are tightly coupled and should run together. Why? Containers in the same Pod are scheduled together, share networking, and scale together.
+
 #### Across Pods
 The pod network (also called a cluster network) handles communication between pods.
 - All pods can communicate with all other pods, whether they are on the same node or on different nodes
