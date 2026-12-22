@@ -28,7 +28,7 @@ python:3.14.6                                      ad904c543b95       1.12GB    
 python:3.14.6-alpine3.23                           419898b6a6f1       47.6MB             0B
 python:3.14.6-slim                                 88a1ba8985b8        119MB             0B
 ```
-[K8S DOCS](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/#how-to-perform-disruptive-actions-on-your-cluster)
+[K8S DOCS - How to perform Disruptive Actions on your ClusteR](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/#how-to-perform-disruptive-actions-on-your-cluster)
 
 # interview-prep - PKI trust model
 
