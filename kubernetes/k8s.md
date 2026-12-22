@@ -259,6 +259,8 @@ is a group of one or more containers, with shared storage and network resources,
 
 👉 A Pod receives one unique IPv4 address and, if the cluster supports it, one unique IPv6 address.
 
+> By default, deployment ensures that at least 75% of the desired number of Pods are up (25% max unavailable). ensures that at most 125% of the desired number of Pods are up (25% max surge). n case of a Deployment with 4 replicas, the number of Pods would be between 3 and 5. [source](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#updating-a-deployment)
+
 #### container probe
 
 A probe is a diagnostic performed periodically by the kubelet on a container. To perform a diagnostic, the kubelet can invoke different actions:
@@ -290,6 +292,24 @@ The CrashLoopBackOff can be caused by issues like the following:
 - [ephermal container: Pod to accomplish user-initiated actions such as troubleshooting](https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/)
 > distroless images enable you to deploy minimal container images that reduce attack surface and exposure to bugs and vulnerabilities. Since distroless images do not include a shell or any debugging utilities, it's difficult to troubleshoot distroless images using kubectl exec alone.When using ephemeral containers, it's helpful to enable process namespace sharing so you can view processes in other containers
 
+### Pod Disruption Budget (PDB):
+[DOC](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/#pod-disruption-budgets)
+-  A PDB limits the number of Pods of a replicated application that are down simultaneously from voluntary disruptions. **PDB LABEL SAME SHOULD B SAME AS DEPLOYMENT LABEL**
+-  unavoidable cases = _involuntary disruptions_ to an application. Examples are:
+1. a hardware failure of the physical machine backing the node
+2. cluster administrator deletes VM (instance) by mistake
+3. cloud provider or hypervisor failure makes VM disappear Or NODE GOING Out of resources
+- Not all voluntary disruptions are constrained by Pod Disruption Budgets. For example, deleting deployments or pods bypasses Pod Disruption Budgets.
+- Do not configure PodDisruptionBudgets so that the same Pod matches more than one PDB. The eviction API rejects eviction of a Pod covered by multiple PDBs. Overlapping selectors are unsupported for ongoing protection; see Arbitrary workloads and arbitrary selectors for the temporary overlap used when migrating between PDBs.
+- run kubectl drain, the tool tries to evict all of the Pods on the Node you're taking out of service
+
+> **POd delete**: Bypasses PDB checks entirely ||| **Pod evict**: Yes. Blocks eviction (HTTP 429) if it violates minAvailable or maxUnavailable.
+
+**best practice:**
+1. Ensure your pod requests the resources it needs.
+2. Replicate your application if you need higher availability. (Learn about running replicated stateless and stateful applications.)
+3. For even higher availability when running replicated applications, spread applications across racks (using anti-affinity) or across zones (if using a multi-zone cluster.)
+4. 
 ### Container runtime
 
 Kubernetes and Amazon EKS have started using containerd as the default runtime from version 1.24.
