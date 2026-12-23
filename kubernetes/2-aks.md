@@ -3,7 +3,12 @@
 - A ConfigMap is an API object used to store non-confidential data in key-value pairs.
 - You can write a Pod spec that refers to a ConfigMap and configures the container(s) in that Pod based on the data in the ConfigMap.
 - The Pod and the ConfigMap must be in the same namespace.
+- Pods can consume ConfigMaps as environment variables, command-line arguments, or as configuration files in a volume.
 - Mounted ConfigMaps are updated automatically. the total delay from the moment when the ConfigMap is updated to the moment when new keys are projected to the Pod can be as long as the kubelet sync period + cache propagation delay, where the cache propagation delay depends on the chosen cache type (it equals to watch propagation delay, ttl of cache, or zero correspondingly).
+- Important configmap can be added as:
+
+1. Environment variables require a Pod restart to pick up ConfigMap changes.
+2. Mounted files can receive ConfigMap updates automatically, but your Python application must reread the file to see the updated values.
 
 | Situation                        | Best choice            | Example                                                                                                                                                        |
 | -------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
