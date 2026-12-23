@@ -1,4 +1,10 @@
 # Code Samples on HandOn Day 3 folder !!
+> Secrets though mounted via Key vault is visible as plain-text inside container.
+- Secret Content is Mounted on Pod Start and restart
+- Then the volume is mounted in the pod as `tmpfs` and the secret contents are written to the volume.
+- you should see the new mounted content at the volume path specified in your deployment yaml.
+- tmpfs is a temporary, in-memory Linux filesystem that dynamically uses RAM (and swap, unless disabled) instead of a block device, wiping its contents on unmount or reboot.
+
 ## StorageClass
 - A StorageClass provides a way for administrators to describe the classes (variety or types) of storage they offer.
 - cluster admin should create and expose variety of storageClassName.
@@ -751,3 +757,11 @@ tmpfs           4.0K     0  4.0K   0% /proc/acpi
 
 ### Connect Azure file share 
 [MS Docs](https://learn.microsoft.com/en-gb/azure/storage/files/files-managed-identities?utm_source=chatgpt.com&tabs=portal&pivots=linux#configure-the-managed-identitys-access-property-on-your-storage-account)
+
+## CSI Security :
+- Namespace Access: Anyone with access to the namespace or its resources can execute commands inside Pods and view mounted secrets.
+- Best practice is to restrict exec to pod. So Distroless Images: Using distroless container images can mitigate this risk, as exec will not work.
+- Node Access: Individuals with SSH access to underlying nodes can access secrets. Such access should be restricted.
+- Infrastructure Security: Unauthorized access to nodes or infrastructure indicates a compromised cluster. Restricting infrastructure access is recommended.
+- Secret Encryption: Encrypting mounted secrets provides additional protection but introduces operational overhead, including encryption key management and rotation.
+- Secrets Store CSI Driver reduces the blast radius of an attack by allowing applications to access only the secrets they need, rather than granting access to secrets across the entire Kubernetes cluster.
