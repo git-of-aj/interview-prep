@@ -2,6 +2,7 @@
 - CVE: Common Vulnerabilities and Exposures - database where all known vuln for azure, kong, python etc everything resported. CVE helps you identify publicly reported vulnerabilities in specific components.
 - OWASP tells you that vulnerable and outdated software components are an application security risk.
 - SonarCloud or Defender for Cloud can help identify affected code, dependencies, or infrastructure, depending on their scanning capabilities.
+- MITRE ATT&CK explains attacker techniques
 
 Key Takeaway
 
