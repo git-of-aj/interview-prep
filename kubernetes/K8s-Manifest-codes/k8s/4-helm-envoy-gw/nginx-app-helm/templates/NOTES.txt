@@ -1,0 +1,3 @@
+# This is first helm chart
+- all by myself via docs
+- date: 12/25/2025

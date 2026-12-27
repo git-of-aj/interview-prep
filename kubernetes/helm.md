@@ -1,15 +1,88 @@
 ### Helm
-
 - it renders a chart into Kubernetes resource definitions and uses the Kubernetes API to create/update those resources.
 
 - To use Helm with Azure Kubernetes Service (AKS), you do not install Helm inside the cluster. Since Helm v3, it is a client-only tool. You install the Helm CLI on your local machine (or use Azure Cloud Shell, where it is pre-installed) and connect it to your AKS cluster
 
+- Git is your source of truth for configuration and code.
+
+- A Helm registry is your PLaystore... distribution mechanism for reusable, versioned charts. It stores `tgz` file that deploys k8s workloads
+
+- Your deployment pipeline or GitOps controller is responsible for deploying a particular version into an environment.
+
+ # 1\. Helm Terminology
+
+ | Term | Meaning |
+| --- | --- |
+| **Helm** | Kubernetes package manager |
+| **Chart** | Package / blueprint containing Kubernetes resources |
+| **Repository** | Location where Charts are shared |
+| **Values** | Configuration supplied to a Chart |
+| **Release** | Installed instance of a Chart |
+| **Helm Client** | The `helm` CLI |
+| **Helm Library** | Helm's underlying engine/library used to perform Helm operations |
+
+
+2. ## Helm Commands
+```txt
+helm lint path
+
+helm template [RELEASE_NAME] [CHART_PATH] [FLAGS]
+- skips server-side Kubernetes API validation.
+
+helm install [RELEASE_NAME] [CHART_PATH] --dry-run=client --debug
+
+--dry-run=client (offline template/release simulation) or --dry-run=server (validates against a reachable Kubernetes API server)
+
+helm show values .
+-- shows variables used in templates.. i.e see available values for customization, like: 
+replicas: 5
+image: nginx
+tag: latest
+
+helm list
+- helm list (without flags) only searches the current active kubectl context's namespace—not all namespaces
+
+helm package filepath
+- creates tar.gzp file once u ready to push to playstore
+
+helm push tgz-file-path oci://container-registry-name/
+- push for everyone's use
+
+helm install acrhelm oci://acr8r.azurecr.io/helm/nginxapp --version 1.0.0 --dry-run=server
+- Run helm install to install the Helm chart you pushed to the registry. The chart tag is passed using the --version parameter. Specify a release name such as myhelmtest, or pass the --generate-name parameter. 
+
+The helm get manifest
+- command downloads and prints the rendered Kubernetes YAML manifests for a deployed Helm release
 ```
-Chart   = Blueprint / Package
-Release = Installed instance
-Values  = Configuration
-Helm    = Kubernetes package manager
+
+- Push to ACR without secrets
+- in devops, create app registration with ACRpull permission then provide it as username and password to ACR login to other tenant..
+
+```sh
+az acr login -n acr8r --expose-token --output tsv --query accessToken it has "username": "00000000-0000-0000-0000-000000000000"
+
+$ACR_NAME="acr8r" 
+$TOKEN=az acr login -n acr8r --expose-token --output tsv --query accessToken
+echo "$TOKEN" | helm registry login "${ACR_NAME}.azurecr.io" --username "00000000-0000-0000-0000-000000000000" --password-stdin
+# check $token.. username is by-default 0000-0000
 ```
+
+### Errors: 
+- `helm template test-release .` file name sensitive - should be yaml not yml 
+> Error: unable to detect chart at C:\Users\anana\Downloads\K8s To-Do-app\k8s\nginx-app-helm\Chart.yaml: open C:\Users\anana\Downloads\K8s To-Do-app\k8s\nginx-app-helm\Chart.yaml: The system cannot find the file specified.
+- give chartName = all lowercase else
+
+- `helm install this-is-release-name .`
+> level=ERROR msg="release name check failed" error="cannot reuse a name that is still in use"
+> Error: INSTALLATION FAILED: release name check failed: cannot reuse a name that is still in use
+> If you want to remove the existing release and install fresh, run helm uninstall this-is-release-name
+
+- `helm push .\nginxApp-1.0.0.tgz oci://acr8r.azurecr.io/helm`
+> Error: invalid reference: invalid repository "helm/nginxApp"
+- OCI repository names must be all lowercase—uppercase letters like A in nginxApp are rejected as invalid OCI repository references.
+
+### helm test and hooks  - learn
+- helm test and hooks spin up some pods to check your specified conditions
 
  ### Helm search
 
@@ -166,18 +239,6 @@ kubectl get nodes
 ```
 
 ---
-
- # 18\. Helm Terminology
-
- | Term | Meaning |
-| --- | --- |
-| **Helm** | Kubernetes package manager |
-| **Chart** | Package / blueprint containing Kubernetes resources |
-| **Repository** | Location where Charts are shared |
-| **Values** | Configuration supplied to a Chart |
-| **Release** | Installed instance of a Chart |
-| **Helm Client** | The `helm` CLI |
-| **Helm Library** | Helm's underlying engine/library used to perform Helm operations |
 
 ### Simple mental model
 

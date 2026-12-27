@@ -1,0 +1,12 @@
+# ref : https://helm.sh/docs/topics/charts
+
+apiVersion: v2 #(required)
+name: nginxapp #(required)
+version: 1.0.0 #(required)
+description: A basic nginx on AKS, Date - 12/25/2025 # (optional)
+
+maintainers: # (optional)
+  - name: AJ
+    email: aj@gmail.com
+
+appVersion: v1.0 #(optional). Needn't be SemVer. Quotes recommended.

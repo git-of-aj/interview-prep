@@ -1,0 +1,16 @@
+apiVersion: v1
+entries:
+  nginxApp:
+  - apiVersion: v2
+    appVersion: v1.0
+    created: "2026-12-26T20:28:44.6451592+05:30"
+    description: A basic nginx on AKS, Date - 12/25/2025
+    digest: b16a1424196c35284a1a9612850b78fcc4dd21cc0b58d16771d7f80c5b92a6a0
+    maintainers:
+    - email: aj@gmail.com
+      name: AJ
+    name: nginxApp
+    urls:
+    - nginxApp-1.0.0.tgz
+    version: 1.0.0
+generated: "2026-12-26T20:28:44.6432864+05:30"

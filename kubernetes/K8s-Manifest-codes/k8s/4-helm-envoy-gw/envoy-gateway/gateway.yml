@@ -1,0 +1,17 @@
+### To help gateway know what kinda request to accept
+
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: nginx-app-gateway
+  namespace: ns-day2 
+spec:
+  gatewayClassName: envoy-gw
+  listeners:
+  - name: http
+    protocol: HTTP
+    port: 80
+   # hostname: "www.example.com"
+    allowedRoutes:
+      namespaces:
+        from: Same
