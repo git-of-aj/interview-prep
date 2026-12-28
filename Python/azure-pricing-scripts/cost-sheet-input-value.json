@@ -1,0 +1,20 @@
+[
+  {
+    "Service category": "Compute",
+    "Service type": "Virtual Machines",
+    "Custom name": "VM1",
+    "Region": "UAE North",
+    "Description": "Standard B4as v2",
+    "Estimated monthly cost": 143.65,
+    "Estimated upfront cost": 0
+  },
+  {
+    "Service category": "Storage",
+    "Service type": "Managed Disk",
+    "Custom name": "Disk1",
+    "Region": "UAE North",
+    "Description": "Premium SSD",
+    "Estimated monthly cost": 25.50,
+    "Estimated upfront cost": 0
+  }
+]
